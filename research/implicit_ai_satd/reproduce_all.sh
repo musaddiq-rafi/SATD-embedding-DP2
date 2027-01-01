@@ -32,10 +32,13 @@ echo "=== [7/9] Running taxonomy, Monroe Fightin' Words & building blind rater k
 "$PYTHON" -u human_validation/build_rater_kit.py
 "$PYTHON" -u human_validation/score_human_labels.py --selftest
 
-echo "=== [8/9] Running unseeded discovery & MIDE + diff-context fusion ==="
+echo "=== [8/10] Running unseeded discovery & MIDE + diff-context fusion ==="
 "$PYTHON" -u scripts/08_diff_context_and_unseeded.py
 
-echo "=== [9/9] Generating publication figures & compiling IEEEtran PDF ==="
+echo "=== [9/10] Running out-of-sample pure-human external validation (GitHub-Agentic-PR-Dataset) ==="
+"$PYTHON" -u scripts/10_external_validation_agentic_pr.py
+
+echo "=== [10/10] Generating publication figures & compiling IEEEtran PDF ==="
 "$PYTHON" -u scripts/09_make_figures.py
 (
   cd paper

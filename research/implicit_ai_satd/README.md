@@ -13,11 +13,12 @@ research/implicit_ai_satd/
 ├── README.md                              # This guide
 ├── RESEARCH_LOG.md                        # Chronological lab log & reproducibility ledger
 ├── requirements_lock.txt                  # Exact pinned Python packages (59 packages)
-├── reproduce_all.sh                       # End-to-end reproduction pipeline (steps 01–09 + PDF)
+├── reproduce_all.sh                       # End-to-end reproduction pipeline (steps 01–10 + PDF)
 ├── data/
 │   ├── raw/aidev_v4/                      # 7 AIDev v4 parquet tables (1.5 GB, gitignored)
+│   ├── raw/agentic_pr/                    # 6 GitHub-Agentic-PR-Dataset parquets (1.7 GB, CC-BY-4.0, gitignored)
 │   ├── external/sutoyo/                   # 4 Sutoyo SATDAUG artifact CSVs (15 MB)
-│   ├── external/brahmi/                   # 4 Brahmi et al. (MSR 2026) Excel files (760 KB)
+│   ├── external/brahmi/                   # 4 Brahmi et al. (MSR 2026) Excel files (760 KB, gitignored)
 │   ├── external/keywords_list.txt         # Xiao et al. 64-keyword reference list
 │   └── processed/                         # Mined parquets (gitignored), unseeded_sample.csv, postmerge_survival.csv
 ├── scripts/
@@ -31,7 +32,8 @@ research/implicit_ai_satd/
 │   ├── 06_marker_invariant_pipeline.py    # 41-variant MIDE ablation, McNemar tests & 4-class Brahmi transfer
 │   ├── 07_taxonomy_and_lexical.py         # Monroe Fightin' Words, 6 implicit archetypes & Brahmi out-of-taxonomy
 │   ├── 08_diff_context_and_unseeded.py    # Zero-shot unseeded discovery (n=4,000) & MIDE+DiffCtx fusion
-│   └── 09_make_figures.py                 # Publication vector PDF + 300-DPI PNG figure generator
+│   ├── 09_make_figures.py                 # Publication vector PDF + 300-DPI PNG figure generator
+│   └── 10_external_validation_agentic_pr.py # Pure-human external validation (PyArrow C++ RE2 streaming)
 ├── results/
 │   ├── empirical_results.json             # RQ1 & RQ3 (M1–M6, prod-only, shortcuts, in-PR survival)
 │   ├── reviewer_blindness.json            # RQ2 (56,079 AI PRs, 88,310 human review records)
@@ -40,13 +42,14 @@ research/implicit_ai_satd/
 │   ├── pipeline_results.json              # RQ5 (41 MIDE ablations, McNemar tests, 4-class transfer)
 │   ├── ablation_table.csv                 # Flat CSV of all 41 identification/MIDE variants
 │   ├── diff_context_unseeded.json         # RQ1/RQ5 (4k unseeded OOD FPR check + DiffCtx fusion)
+│   ├── external_validation.json           # Out-of-sample pure-human validation (40.8k diffs, 1.35M PRs, 3.9M commits)
 │   ├── taxonomy_audit.json                # RQ1 (Monroe log-odds, archetypes, governance collapse, Brahmi 525)
 │   ├── qualitative_examples.json          # 76 verbatim real comment examples with GitHub URLs
-│   ├── literature_matrix.md               # Structured synthesis of all 36 verified references
+│   ├── literature_matrix.md               # Structured synthesis of verified references
 │   └── figures/                           # 5 camera-ready figures (PDF + 300-DPI PNG)
 ├── human_validation/
 │   ├── rater_sheet_blind_v2.xlsx          # 240 stratified blinded comments + rubric + dropdowns (SHARE THIS)
-│   ├── _ANSWER_KEY_DO_NOT_SHARE.csv       # Secret mapping key + SHA-256 integrity hashes (DO NOT SHARE)
+│   ├── _ANSWER_KEY_DO_NOT_SHARE.csv       # Secret mapping key + SHA-256 integrity hashes (gitignored)
 │   ├── build_rater_kit.py                 # Deterministic generator (seed=42)
 │   ├── score_human_labels.py              # 1-command Cohen's κ, Gwet's AC1, Wilson CIs & LaTeX table generator
 │   └── README.md                          # Rater instructions & scoring commands
@@ -54,9 +57,9 @@ research/implicit_ai_satd/
 │   └── kaggle_gpu_benchmark.ipynb         # Ready-to-run Kaggle T4 GPU companion (Qwen3-0.6B, BGE-M3, CodeBERT)
 └── paper/
     ├── main.tex                           # Full IEEEtran conference manuscript
-    ├── references.bib                     # 36 independently web-verified BibTeX entries (0 warnings)
+    ├── references.bib                     # 37 independently web-verified BibTeX entries (0 warnings)
     ├── figures/                           # Vector PDF figures linked by main.tex
-    └── main.pdf                           # Compiled 11-page IEEEtran PDF (0 LaTeX/BibTeX errors)
+    └── main.pdf                           # Compiled 12-page IEEEtran PDF (0 LaTeX/BibTeX errors)
 ```
 
 ---
