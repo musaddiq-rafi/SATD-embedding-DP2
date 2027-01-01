@@ -35,10 +35,13 @@ echo "=== [7/9] Running taxonomy, Monroe Fightin' Words & building blind rater k
 echo "=== [8/10] Running unseeded discovery & MIDE + diff-context fusion ==="
 "$PYTHON" -u scripts/08_diff_context_and_unseeded.py
 
-echo "=== [9/10] Running out-of-sample pure-human external validation (GitHub-Agentic-PR-Dataset) ==="
+echo "=== [9/11] Running out-of-sample pure-human external validation (6 lightweight tables) ==="
 "$PYTHON" -u scripts/10_external_validation_agentic_pr.py
 
-echo "=== [10/10] Generating publication figures & compiling IEEEtran PDF ==="
+echo "=== [10/11] Streaming 82 GB pr_commit_details.parquet (542 balanced RGs across 374 paired repos) ==="
+"$PYTHON" -u scripts/11_stream_82gb_prod_diffs.py --threads 6 --shard-size 60 --max-shards 0 --seed 42
+
+echo "=== [11/11] Generating publication figures & compiling IEEEtran PDF ==="
 "$PYTHON" -u scripts/09_make_figures.py
 (
   cd paper

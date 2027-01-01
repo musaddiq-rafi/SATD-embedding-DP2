@@ -1,0 +1,728 @@
+{
+  "metadata": {
+    "dataset": "mabujadallah/GitHub-Agentic-PR-Dataset (CC-BY-4.0)",
+    "table": "pr_commit_details.parquet (81.96 GB, 55,040,478 rows, 34,822 row groups)",
+    "sampling_method": "Footer-guided paired-repository balanced sampling (1 AI RG + 1 Pure-Human RG per paired repo via HTTP range streaming)",
+    "seed": 42,
+    "min_rg_rows": 200,
+    "footer_paired_repos_available": 374,
+    "paired_repos_sampled": 374,
+    "sampled_row_groups": 542,
+    "total_row_groups": 34822,
+    "rows_streamed": 3581922,
+    "clean_code_diffs_parsed": 1519199,
+    "runtime_sec": 325.4
+  },
+  "part1_pure_human_vs_ai_production_diffs": {
+    "n_prod_prs_paired_repos": 86801,
+    "n_ai_prs": 29608,
+    "n_pure_human_prs": 57193,
+    "n_repos": 375,
+    "total_prod_files_parsed": 1288312,
+    "total_prod_added_lines": 54093406,
+    "total_prod_comment_blocks": 3065269,
+    "ai_implicit_prod_share_pct": 84.3017,
+    "mh_and_crude": {
+      "strict": {
+        "ai_n": 29608,
+        "ai_pos": 1937,
+        "ai_pct": 6.5422,
+        "ai_ci": [
+          6.2661,
+          6.8295
+        ],
+        "human_n": 57193,
+        "human_pos": 5063,
+        "human_pct": 8.8525,
+        "human_ci": [
+          8.6224,
+          9.0881
+        ],
+        "crude_or": 0.7207,
+        "crude_ci": [
+          0.6826,
+          0.761
+        ],
+        "crude_p": 2.484e-32,
+        "mh_within_repo_or": 0.7293,
+        "mh_ci": [
+          0.6828,
+          0.7791
+        ],
+        "mh_p": 0.0,
+        "mh_informative_repos": 329
+      },
+      "implicit": {
+        "ai_n": 29608,
+        "ai_pos": 891,
+        "ai_pct": 3.0093,
+        "ai_ci": [
+          2.8207,
+          3.2101
+        ],
+        "human_n": 57193,
+        "human_pos": 1419,
+        "human_pct": 2.4811,
+        "human_ci": [
+          2.3567,
+          2.6118
+        ],
+        "crude_or": 1.2195,
+        "crude_ci": [
+          1.1202,
+          1.3277
+        ],
+        "crude_p": 5.067e-06,
+        "mh_within_repo_or": 0.9527,
+        "mh_ci": [
+          0.8555,
+          1.0611
+        ],
+        "mh_p": 0.3723,
+        "mh_informative_repos": 272
+      },
+      "exp_or_imp": {
+        "ai_n": 29608,
+        "ai_pos": 2436,
+        "ai_pct": 8.2275,
+        "ai_ci": [
+          7.9199,
+          8.5459
+        ],
+        "human_n": 57193,
+        "human_pos": 5743,
+        "human_pct": 10.0414,
+        "human_ci": [
+          9.7978,
+          10.2904
+        ],
+        "crude_or": 0.8032,
+        "crude_ci": [
+          0.7643,
+          0.844
+        ],
+        "crude_p": 4.713e-18,
+        "mh_within_repo_or": 0.7605,
+        "mh_ci": [
+          0.7154,
+          0.8084
+        ],
+        "mh_p": 0.0,
+        "mh_informative_repos": 341
+      },
+      "broad": {
+        "ai_n": 29608,
+        "ai_pos": 2199,
+        "ai_pct": 7.427,
+        "ai_ci": [
+          7.1339,
+          7.7313
+        ],
+        "human_n": 57193,
+        "human_pos": 3710,
+        "human_pct": 6.4868,
+        "human_ci": [
+          6.2879,
+          6.6916
+        ],
+        "crude_or": 1.1566,
+        "crude_ci": [
+          1.095,
+          1.2216
+        ],
+        "crude_p": 1.996e-07,
+        "mh_within_repo_or": 0.9962,
+        "mh_ci": [
+          0.9312,
+          1.0658
+        ],
+        "mh_p": 0.9123,
+        "mh_informative_repos": 334
+      },
+      "lint": {
+        "ai_n": 29608,
+        "ai_pos": 1376,
+        "ai_pct": 4.6474,
+        "ai_ci": [
+          4.4134,
+          4.8931
+        ],
+        "human_n": 57193,
+        "human_pos": 3503,
+        "human_pct": 6.1249,
+        "human_ci": [
+          5.9313,
+          6.3244
+        ],
+        "crude_or": 0.747,
+        "crude_ci": [
+          0.7007,
+          0.7964
+        ],
+        "crude_p": 3.747e-19,
+        "mh_within_repo_or": 0.8255,
+        "mh_ci": [
+          0.7615,
+          0.8949
+        ],
+        "mh_p": 3.138e-06,
+        "mh_informative_repos": 294
+      }
+    },
+    "adjusted_logit": {
+      "strict": {
+        "n": 86801,
+        "n_clusters": 375,
+        "terms": {
+          "is_ai": {
+            "coef": -0.2873,
+            "p": 0.0007449,
+            "or": 0.7503,
+            "ci": [
+              0.6349,
+              0.8866
+            ]
+          }
+        }
+      },
+      "implicit": {
+        "n": 86801,
+        "n_clusters": 375,
+        "terms": {
+          "is_ai": {
+            "coef": 0.3494,
+            "p": 0.02798,
+            "or": 1.4183,
+            "ci": [
+              1.0385,
+              1.9369
+            ]
+          }
+        }
+      },
+      "exp_or_imp": {
+        "n": 86801,
+        "n_clusters": 375,
+        "terms": {
+          "is_ai": {
+            "coef": -0.1608,
+            "p": 0.03108,
+            "or": 0.8515,
+            "ci": [
+              0.7357,
+              0.9855
+            ]
+          }
+        }
+      },
+      "broad": {
+        "n": 86801,
+        "n_clusters": 375,
+        "terms": {
+          "is_ai": {
+            "coef": 0.2893,
+            "p": 0.0003623,
+            "or": 1.3355,
+            "ci": [
+              1.1392,
+              1.5657
+            ]
+          }
+        }
+      },
+      "lint": {
+        "n": 86801,
+        "n_clusters": 375,
+        "terms": {
+          "is_ai": {
+            "coef": -0.3084,
+            "p": 0.01837,
+            "or": 0.7346,
+            "ci": [
+              0.5685,
+              0.9493
+            ]
+          }
+        }
+      }
+    },
+    "adjusted_logit_plus_comments": {
+      "strict": {
+        "n": 86801,
+        "n_clusters": 375,
+        "terms": {
+          "is_ai": {
+            "coef": -0.363,
+            "p": 0.0001877,
+            "or": 0.6956,
+            "ci": [
+              0.575,
+              0.8416
+            ]
+          }
+        }
+      },
+      "implicit": {
+        "n": 86801,
+        "n_clusters": 375,
+        "terms": {
+          "is_ai": {
+            "coef": 0.2665,
+            "p": 0.08651,
+            "or": 1.3054,
+            "ci": [
+              0.9625,
+              1.7705
+            ]
+          }
+        }
+      }
+    },
+    "post_aidev_v4_2025Nov_to_2026Feb": {
+      "n_prs": 20682,
+      "n_ai_prs": 7370,
+      "n_pure_human_prs": 13312,
+      "n_repos": 278,
+      "mh_strict": {
+        "ai_n": 7370,
+        "ai_pos": 281,
+        "ai_pct": 3.8128,
+        "ai_ci": [
+          3.3991,
+          4.2746
+        ],
+        "human_n": 13312,
+        "human_pos": 920,
+        "human_pct": 6.9111,
+        "human_ci": [
+          6.4925,
+          7.3545
+        ],
+        "crude_or": 0.5339,
+        "crude_ci": [
+          0.4657,
+          0.6122
+        ],
+        "crude_p": 9.613e-20,
+        "mh_within_repo_or": 0.5828,
+        "mh_ci": [
+          0.4942,
+          0.6874
+        ],
+        "mh_p": 6.04e-11,
+        "mh_informative_repos": 147
+      },
+      "mh_implicit": {
+        "ai_n": 7370,
+        "ai_pos": 199,
+        "ai_pct": 2.7001,
+        "ai_ci": [
+          2.354,
+          3.0956
+        ],
+        "human_n": 13312,
+        "human_pos": 417,
+        "human_pct": 3.1325,
+        "human_ci": [
+          2.8499,
+          3.4422
+        ],
+        "crude_or": 0.8581,
+        "crude_ci": [
+          0.723,
+          1.0185
+        ],
+        "crude_p": 0.08743,
+        "mh_within_repo_or": 0.7175,
+        "mh_ci": [
+          0.5831,
+          0.883
+        ],
+        "mh_p": 0.001395,
+        "mh_informative_repos": 113
+      },
+      "adj_strict": {
+        "n": 20682,
+        "n_clusters": 278,
+        "terms": {
+          "is_ai": {
+            "coef": -0.5879,
+            "p": 4.252e-06,
+            "or": 0.5555,
+            "ci": [
+              0.4324,
+              0.7137
+            ]
+          }
+        }
+      },
+      "adj_implicit": {
+        "n": 20682,
+        "n_clusters": 278,
+        "terms": {
+          "is_ai": {
+            "coef": -0.1312,
+            "p": 0.3444,
+            "or": 0.877,
+            "ci": [
+              0.6682,
+              1.1512
+            ]
+          }
+        }
+      },
+      "adj_lint_ctrl": {
+        "n": 20682,
+        "n_clusters": 278,
+        "terms": {
+          "is_ai": {
+            "coef": -0.2141,
+            "p": 0.2208,
+            "or": 0.8073,
+            "ci": [
+              0.573,
+              1.1373
+            ]
+          }
+        }
+      }
+    },
+    "by_agent_adjusted": {
+      "strict": {
+        "Claude_Code": {
+          "coef": -0.288,
+          "p": 0.01546,
+          "or": 0.7498,
+          "ci": [
+            0.5939,
+            0.9466
+          ]
+        },
+        "Cursor": {
+          "coef": -0.2178,
+          "p": 0.04371,
+          "or": 0.8043,
+          "ci": [
+            0.6508,
+            0.9939
+          ]
+        },
+        "Copilot": {
+          "coef": -0.4742,
+          "p": 0.06051,
+          "or": 0.6224,
+          "ci": [
+            0.3793,
+            1.0212
+          ]
+        },
+        "Devin": {
+          "coef": -0.7896,
+          "p": 2.854e-05,
+          "or": 0.454,
+          "ci": [
+            0.3137,
+            0.6572
+          ]
+        }
+      },
+      "implicit": {
+        "Claude_Code": {
+          "coef": 0.5951,
+          "p": 0.03374,
+          "or": 1.8133,
+          "ci": [
+            1.0468,
+            3.1409
+          ]
+        },
+        "Cursor": {
+          "coef": 0.1628,
+          "p": 0.2006,
+          "or": 1.1768,
+          "ci": [
+            0.9171,
+            1.51
+          ]
+        },
+        "Copilot": {
+          "coef": 0.3025,
+          "p": 0.1401,
+          "or": 1.3532,
+          "ci": [
+            0.9055,
+            2.0223
+          ]
+        },
+        "Devin": {
+          "coef": -0.6113,
+          "p": 0.04089,
+          "or": 0.5427,
+          "ci": [
+            0.302,
+            0.975
+          ]
+        }
+      }
+    }
+  },
+  "part2_production_stripped_code_shortcuts": {
+    "by_author_cat": {
+      "ai_strict": {
+        "n_comments": 12237,
+        "any_shortcut_n": 705,
+        "any_shortcut_pct": 5.7612,
+        "any_shortcut_ci": [
+          5.3621,
+          6.1881
+        ],
+        "stub_pct": 1.0297,
+        "dummy_ret_pct": 4.0941,
+        "mock_hardcode_pct": 0.7518
+      },
+      "ai_implicit": {
+        "n_comments": 3308,
+        "any_shortcut_n": 243,
+        "any_shortcut_pct": 7.3458,
+        "any_shortcut_ci": [
+          6.5054,
+          8.2852
+        ],
+        "stub_pct": 0.9069,
+        "dummy_ret_pct": 4.8368,
+        "mock_hardcode_pct": 1.7533
+      },
+      "ai_unseeded": {
+        "n_comments": 861169,
+        "any_shortcut_n": 29148,
+        "any_shortcut_pct": 3.3847,
+        "any_shortcut_ci": [
+          3.3467,
+          3.4231
+        ],
+        "stub_pct": 0.2007,
+        "dummy_ret_pct": 2.7067,
+        "mock_hardcode_pct": 0.4967
+      },
+      "human_strict": {
+        "n_comments": 24699,
+        "any_shortcut_n": 1741,
+        "any_shortcut_pct": 7.0489,
+        "any_shortcut_ci": [
+          6.7363,
+          7.3748
+        ],
+        "stub_pct": 1.6438,
+        "dummy_ret_pct": 4.984,
+        "mock_hardcode_pct": 0.4858
+      },
+      "human_implicit": {
+        "n_comments": 4649,
+        "any_shortcut_n": 421,
+        "any_shortcut_pct": 9.0557,
+        "any_shortcut_ci": [
+          8.2642,
+          9.9148
+        ],
+        "stub_pct": 0.9249,
+        "dummy_ret_pct": 7.2274,
+        "mock_hardcode_pct": 1.0325
+      },
+      "human_unseeded": {
+        "n_comments": 1167241,
+        "any_shortcut_n": 37079,
+        "any_shortcut_pct": 3.1766,
+        "any_shortcut_ci": [
+          3.145,
+          3.2086
+        ],
+        "stub_pct": 0.2229,
+        "dummy_ret_pct": 2.4507,
+        "mock_hardcode_pct": 0.5169
+      }
+    },
+    "fisher_tests": {
+      "ai_implicit_vs_ai_unseeded": {
+        "or": 2.2631,
+        "p": 8.646e-28
+      },
+      "ai_implicit_vs_ai_explicit": {
+        "or": 1.2969,
+        "p": 0.0009036
+      },
+      "human_implicit_vs_human_unseeded": {
+        "or": 3.035,
+        "p": 2.624e-78
+      }
+    }
+  },
+  "part3_graphql_prod_patch_review_depth": {
+    "n_matched_prod_prs": 22783,
+    "n_ai_prod_prs": 7148,
+    "ai_by_cat": {
+      "none": {
+        "n": 6874,
+        "has_review_pct": 60.4452,
+        "has_thread_pct": 30.419,
+        "mean_threads": 0.8049,
+        "merged_pct": 85.016
+      },
+      "explicit_only": {
+        "n": 204,
+        "has_review_pct": 57.8431,
+        "has_thread_pct": 42.6471,
+        "mean_threads": 1.652,
+        "merged_pct": 78.4314
+      },
+      "implicit_only": {
+        "n": 48,
+        "has_review_pct": 70.8333,
+        "has_thread_pct": 54.1667,
+        "mean_threads": 3.4167,
+        "merged_pct": 62.5
+      },
+      "both": {
+        "n": 22,
+        "has_review_pct": 50.0,
+        "has_thread_pct": 27.2727,
+        "mean_threads": 2.5455,
+        "merged_pct": 59.0909
+      }
+    },
+    "ai_implicit_only_vs_explicit_only_adj": {
+      "has_review": {
+        "n": 252,
+        "n_clusters": 89,
+        "terms": {
+          "is_imp_only": {
+            "coef": 0.6275,
+            "p": 0.1344,
+            "or": 1.873,
+            "ci": [
+              0.8235,
+              4.2599
+            ]
+          }
+        }
+      },
+      "has_thread": {
+        "n": 252,
+        "n_clusters": 89,
+        "terms": {
+          "is_imp_only": {
+            "coef": 0.4205,
+            "p": 0.2643,
+            "or": 1.5227,
+            "ci": [
+              0.7278,
+              3.186
+            ]
+          }
+        }
+      },
+      "merged": {
+        "n": 252,
+        "n_clusters": 89,
+        "terms": {
+          "is_imp_only": {
+            "coef": -0.9329,
+            "p": 0.02295,
+            "or": 0.3934,
+            "ci": [
+              0.1761,
+              0.879
+            ]
+          }
+        }
+      }
+    }
+  },
+  "part4_zeroshot_mide_2026_temporal_eval": {
+    "n_evaluated": 3371,
+    "by_group": {
+      "human_implicit": {
+        "n": 167,
+        "flagged": 87,
+        "rate_pct": 52.0958,
+        "ci": [
+          44.5575,
+          59.5398
+        ]
+      },
+      "human_strict": {
+        "n": 1165,
+        "flagged": 985,
+        "rate_pct": 84.5494,
+        "ci": [
+          82.3607,
+          86.511
+        ]
+      },
+      "human_unseeded": {
+        "n": 800,
+        "flagged": 57,
+        "rate_pct": 7.125,
+        "ci": [
+          5.5398,
+          9.12
+        ]
+      },
+      "ai_implicit": {
+        "n": 86,
+        "flagged": 52,
+        "rate_pct": 60.4651,
+        "ci": [
+          49.8977,
+          70.1376
+        ]
+      },
+      "ai_strict": {
+        "n": 353,
+        "flagged": 304,
+        "rate_pct": 86.119,
+        "ci": [
+          82.1218,
+          89.3385
+        ]
+      },
+      "ai_unseeded": {
+        "n": 800,
+        "flagged": 58,
+        "rate_pct": 7.25,
+        "ci": [
+          5.6501,
+          9.2585
+        ]
+      }
+    },
+    "post_2025Nov_ai": {
+      "implicit": {
+        "n": 12,
+        "flagged": 7,
+        "rate_pct": 58.3333,
+        "ci": [
+          31.9511,
+          80.674
+        ]
+      },
+      "strict": {
+        "n": 81,
+        "flagged": 71,
+        "rate_pct": 87.6543,
+        "ci": [
+          78.7449,
+          93.1539
+        ]
+      },
+      "unseeded": {
+        "n": 243,
+        "flagged": 22,
+        "rate_pct": 9.0535,
+        "ci": [
+          6.0548,
+          13.3266
+        ]
+      }
+    }
+  }
+}

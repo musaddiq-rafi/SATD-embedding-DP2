@@ -4,6 +4,7 @@ data/external/brahmi/
 data/external/sutoyo/
 data/processed/*.parquet
 data/processed/emb_cache/
+data/processed/rg_shards/
 human_validation/_ANSWER_KEY_DO_NOT_SHARE.csv
 *.cache/
 __pycache__/

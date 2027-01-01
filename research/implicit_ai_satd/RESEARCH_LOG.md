@@ -103,3 +103,34 @@
    - Added Subsection IV-F + Table V (`tab:ext_val`) and updated Abstract, Introduction, Section III-A, Discussion, Threats to Validity, and Conclusion.
    - Recompiled via `pdflatex → bibtex → pdflatex → pdflatex`: **12 pages** (0 LaTeX errors, 0 BibTeX errors/warnings, 0 undefined refs/citations, max overfull hbox `3.85 pt`). Visually inspected rendered Pages 10, 11, and 12 (`pdftoppm`) confirming crisp table alignment and balanced references across both columns.
 
+### Phase E — 82 GB `pr_commit_details.parquet` HTTP Streaming, Graphical Overview & Manuscript Polish *(Complete)*
+1. **Why HTTP Range Streaming (Zero 82 GB Disk Footprint):**
+   - `pr_commit_details.parquet` is `81.96 GB` compressed (`55,040,478` rows, `34,822` row groups, `280.1 GB` uncompressed) — larger than the VM's ~82 GB free disk.
+   - Using `huggingface_hub.HfFileSystem` + `pyarrow.parquet.ParquetFile`, we read the remote Parquet footer in `7.5s` and streamed only the 5 required columns (`pr_id`, `message`, `filename`, `additions`, `patch`) directly over HTTP range requests, discarding patch text immediately after extracting comment counts, stripped-code shortcuts, and stratified comment samples.
+2. **Engineering Snags & Fixes (`scripts/11_stream_82gb_prod_diffs.py`):**
+   - *Snag 1 (`ValueError: cannot convert float NaN to integer`):* Arrow null entries in `additions` / `pr_id` converted to float NaN; fixed with explicit `np.isfinite` guards.
+   - *Snag 2 (Repo-by-repo skew on naive 60-RG smoke test):* A 60-RG uniform smoke test (`2,914` PRs) hit only **10 repositories**, with `70%` from one repo (`giselles-ai/giselle`), proving the 82 GB parquet is physically clustered by repository. **Fix:** Implemented **footer-guided paired-repository balanced sampling** using zero-download footer `min/max(pr_id)` statistics to map all `374` footer-paired repositories and deterministically draw 1 AI + 1 pure-human dense row group (`>= 200` rows) per paired repository (`seed=42`, `542` row groups total), persisting the exact indices in `data/processed/agentic_pr_82gb_rg_indices.json` for bit-for-bit replication.
+   - *Snag 3 (600s command timeout & concurrent-process OOM exit 137):* 10 concurrent handles hit ~72% RAM and the 600s shell timeout; two concurrent 3-thread processes triggered OOM. **Fix:** Added resumable disk shard checkpoints (`data/processed/rg_shards/shard_00..08.joblib`, `~300 KB` each, gitignored), a dynamic work-stealing `queue.Queue` (eliminating worker stragglers), and periodic `gc.collect()` + `pa.default_memory_pool().release_unused()` (keeping peak RAM `< 4 GB`). All 9 shards (`542` RGs across all `374` paired repos) completed cleanly with exit code 0:
+     - `shard_00` (`120` RGs): `683,792` rows → `290,234` diffs → `14,258` PRs (`439.5s`)
+     - `shard_01` (`60` RGs): `562,275` rows → `223,079` diffs → `11,380` PRs (`295.3s`)
+     - `shard_02` (`60` RGs): `577,199` rows → `209,641` diffs → `12,795` PRs (`382.4s`)
+     - `shard_03` (`60` RGs): `481,569` rows → `227,045` diffs → `12,842` PRs (`483.2s`)
+     - `shard_04` (`60` RGs): `415,941` rows → `142,431` diffs → `12,724` PRs (`154.9s`)
+     - `shard_05` (`60` RGs): `340,982` rows → `143,829` diffs → `8,761` PRs (`151.2s`)
+     - `shard_06` (`60` RGs): `277,028` rows → `148,896` diffs → `10,873` PRs (`166.5s`)
+     - `shard_07` (`60` RGs): `240,193` rows → `131,921` diffs → `5,702` PRs (`163.8s`)
+     - `shard_08` (`2` RGs): `2,943` rows → `2,123` diffs → `226` PRs (`35.7s`)
+     - **Total merged:** `3,581,922` raw rows → `1,519,199` clean code diffs → `89,558` PRs (`86,801` paired-repo production-file PRs; `1,288,312` prod files; `54,093,406` prod added lines; `3,065,269` prod comment blocks).
+3. **Verified 82 GB Production-Diff Findings (`results/external_82gb_prod_validation.json`):**
+   - *Pure-Human Production-File Diffs (`n=86,801` PRs: `29,608` AI vs `57,193` pure-human; `375` repos):* **`84.30%`** of AI implicit SATD is in production files. Explicit `aOR = 0.75` [0.63, 0.89] ($p = 7.4\times 10^{-4}$; vol.-adj. `0.70`, $p = 1.9\times 10^{-4}$), **Implicit `aOR = 1.42` [1.04, 1.94] ($p = 0.028$**; crude `1.22`, $p = 5.1\times 10^{-6}$; vol.-adj. `1.31`, $p = 0.087$), Broad Deferral `aOR = 1.34` ($p = 3.6\times 10^{-4}$), Linter Suppression Control `aOR = 0.73` ($p = 0.018$, strictly below 1).
+   - *Third Independent Devin Outlier Replication:* Claude Code `aOR = 1.81` ($p = 0.034$), Copilot `1.35`, Cursor `1.18`, whereas **Devin** suppresses both explicit (`aOR = 0.45`, $p = 2.9\times 10^{-5}$) and implicit (`aOR = 0.54`, $p = 0.041$).
+   - *Post-`AIDev v4` Production Holdout (Nov 2025–Feb 2026, `n=20,682` PRs, `278` repos):* Explicit drops further (`aOR = 0.56`, $p = 4.3\times 10^{-6}$) while implicit moderates toward parity (`aOR = 0.88`, $p = 0.344$), maintaining a `1.58×` relative explicit-to-implicit shift while transparently documenting temporal narrowing.
+   - *Production Stripped-Code Shortcuts (`2.07M` production comments):* AI implicit `7.35%` vs. AI unseeded `3.38%` (**`OR = 2.26`, $p = 8.6\times 10^{-28}$**) and vs. AI explicit `5.76%` (**`OR = 1.30`, $p = 9.0\times 10^{-4}$**); Human implicit `9.06%` vs. unseeded `3.18%` (`OR = 3.04`, $p = 2.6\times 10^{-78}$).
+   - *GraphQL Production-Patch Review & Merge (`n=22,783` matched PRs; `n=252` AI `implicit_only` vs `explicit_only`):* Raw (unfiltered-bot) GraphQL review counts show no deficit (`aOR = 1.87`, $p = 0.134$), yet `implicit_only` production-patch AI PRs suffer **significantly lower merge odds** (`62.5%` vs `78.4%`, **`aOR = 0.39` [0.18, 0.88], $p = 0.023$**).
+   - *Zero-Shot `MIDE-Dual Tri` (5% FPR) 2024–2026 Temporal Generalization (`n=3,371` fresh production comments, zero retraining):* **`60.47%` AI implicit recall** (`58.33%` in Nov 2025–Feb 2026), **`86.12%` AI explicit recall** (`87.65%` in 2026), balanced unseeded OOD flag rates (`7.25%` AI vs `7.13%` Human).
+4. **Graphical Overview Figure, Dash Cleanup & Final 13-Page PDF (`paper/main.tex` → `paper/main.pdf`):**
+   - Generated a clean 3-stage graphical abstract (`results/figures/graphical_abstract.png`) and cropped IEEEtran overview (`paper/figures/fig0_overview.png` & `results/figures/fig0_overview.png`), embedded as **Figure 1** in Section I.
+   - Removed **100% of prose em-dashes (`---`) and en-dashes (`--`)** from `paper/main.tex` (verified via `grep`: `ZERO DASHES!`).
+   - Updated Abstract, Section III-A, Subsection IV-F + Table V (`A1` + `A2` + `B1` + `B2`), Discussion, Threats to Validity, and Conclusion; recompiled cleanly to **13 pages** (0 LaTeX errors, 0 BibTeX errors/warnings, visually verified Pages 2, 11, 12, and 13).
+
+
